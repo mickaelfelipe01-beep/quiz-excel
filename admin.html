@@ -14,7 +14,7 @@
 <section class="card"><h2>Relatório individual</h2><div id="detail">Selecione “Ver respostas” em um resultado.</div></section>
 </div></main>
 <script>
-const API="COLE_AQUI_A_URL_DO_APPS_SCRIPT_EXEC";let token="";
+const API="https://script.google.com/macros/s/AKfycbxTo7loHrMZzKkUaPUnqOD9X_XAutIVZmiUidXu43u8zO3CGWgjPiFyJ42RIzFov3tB/exec";let token="";
 function jsonp(params){return new Promise((resolve,reject)=>{const cb="cb_"+Math.random().toString(36).slice(2),s=document.createElement("script"),t=setTimeout(()=>{clean();reject(Error("Tempo esgotado"))},12000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=d=>{clean();resolve(d)};s.onerror=()=>{clean();reject(Error("Falha na comunicação"))};s.src=API+"?"+new URLSearchParams({...params,callback:cb});document.body.appendChild(s)})}
 async function post(payload){const requestId=crypto.randomUUID?crypto.randomUUID():Date.now()+"_"+Math.random();payload.requestId=requestId;await fetch(API,{method:"POST",mode:"no-cors",body:new URLSearchParams({payload:JSON.stringify(payload)})});for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,700));const r=await jsonp({action:"status",requestId});if(!r.pending)return r}throw Error("Servidor não confirmou a operação")}
 async function login(){const msg=document.getElementById("loginMsg");try{const r=await post({action:"login",password:document.getElementById("password").value});if(!r.ok)throw Error(r.message);token=r.token;document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");await refresh()}catch(e){msg.textContent=e.message}}
